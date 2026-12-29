@@ -14,11 +14,11 @@
 <div class="konu" id="aileler"><h2>Aileler</h2><details data-ara="çocuk yaş sınırı"><summary>Max Hero kaç yaş için?</summary><div><p>Oyun 13 yaşından küçük çocuklara yönelik değildir.</p></div></details><details data-ara="çocuk para harcama"><summary>Oyunda satın alma ve reklam var mı?</summary><div><p>İkisi de var, ikisi de isteğe bağlı. Zorla gösterilen reklam yok. Reklam, oyuncu ödül için izlemek isteyince çıkar. Kostüm ve paketler gerçek parayla satılır.</p></div></details><details data-ara="sohbet yabancı güvenli"><summary>Çocuğum başkalarıyla konuşabilir mi?</summary><div><p>Evet. Arkadaşlarıyla yazışabilir, özel odada yazılı ve sesli konuşabilir. Mikrofon yalnız oyuncu açınca çalışır. Rahatsız eden biri engellenebilir ve şikâyet edilebilir.</p></div></details><details data-ara="veri silme ad adres"><summary>Çocuğum size kişisel bilgi verdi</summary><div><p>Oyuncu numarasını ekleyip <a href="#yaz" data-konu="">bize yaz</a>, sileriz.</p></div></details><details data-ara="kvkk veri gizlilik politikası"><summary>Hangi bilgileri tutuyorsunuz?</summary><div><p>Lig, arkadaşlar, hediyeler ve destek çalışsın diye bir oyun kaydı tutarız. Gerçek ad, e-posta ve telefon numarası istemeyiz, veriyi satmayız. Ayrıntılar <a href="https://s44games.github.io/maxhero/privacy.html">gizlilik metninde</a>.</p></div></details></div>
 </div></div>
 <div class="kutu yaz" id="yaz"><h2>Bize yaz</h2><p class="alt">Oyun açılıyorsa en kolayı oyundan yazmak: Ayarlar’da <b>DESTEK</b>’e, sonra <b>+ YENİ YAZ</b>’a bas. Oyuncu numaran ve telefon modelin kendiliğinden eklenir, cevap mektup kutuna gelir.</p>
-<form id="form" autocomplete="off" hidden><div><label for="f-konu">Konu</label><select id="f-konu" required><option value="">Seç</option><option value="hata">Hata</option><option value="satin">Satın alma</option><option value="sikayet">Şikâyet</option><option value="oneri">Öneri</option><option value="itiraz">İtiraz</option></select></div>
-<div><label for="f-no">Oyuncu numarası <small>(istersen)</small></label><input id="f-no" inputmode="numeric" maxlength="9" pattern="[0-9]{4}[ \-]?[0-9]{4}" title="8 rakam yaz, örnek: 1234-5678" placeholder="1234-5678"></div>
+<form id="form" autocomplete="off" hidden><div><label for="f-konu">Konu</label><select id="f-konu" required><option value="">Seç</option><option value="hata">Hata</option><option value="satin">Satın alma</option><option value="hesap">Hesap</option><option value="sikayet">Şikâyet</option><option value="oneri">Öneri</option><option value="itiraz">İtiraz</option></select></div>
+<div><label for="f-no">Oyuncu numarası</label><input id="f-no" required inputmode="numeric" maxlength="9" pattern="[0-9]{4}[ \-]?[0-9]{4}" title="8 rakam yaz, örnek: 1234-5678" placeholder="1234-5678" aria-describedby="f-no-ipucu"><small id="f-no-ipucu">Oyunda Ayarlar’ın sol altında yazan 8 rakam.</small></div>
 <div class="tam"><label for="f-ne">Ne oldu?</label><textarea id="f-ne" required maxlength="500" aria-describedby="f-ipucu f-sayac"></textarea><div class="alt-satir"><small id="f-ipucu">Telefonunun modelini de yaz. Şifre ya da kart bilgisi yazma.</small><small id="f-sayac"></small></div></div>
-<div class="tam"><button class="d" type="submit">E-postayı hazırla</button><small>Bu form hiçbir yere bir şey göndermez. Posta uygulaman açılır, mesajı oradan sen gönderirsin.</small><p id="f-durum" role="status"></p></div></form>
-<div class="adr"><p class="alt">E-posta adresimiz:</p><p><a class="posta" href="mailto:s44games.destek@gmail.com">s44games.destek@gmail.com</a></p><p class="alt">Şifre ya da kart bilgisi gönderme, bunları istemeyiz.</p></div></div>
+<div class="tam"><button class="d" type="submit">Gönder</button><small>Cevabımız oyundaki mektup kutuna gelir. Oyuna giremiyorsan aşağıdaki adrese e-posta yaz. Yazdıklarını yalnız destek için kullanırız. <a href="https://s44games.github.io/maxhero/privacy.html">Gizlilik</a></small><p id="f-durum" role="status"></p></div></form>
+<div class="adr"><p class="alt">Oyuna giremiyorsan ya da numaranı bilmiyorsan e-posta yaz:</p><p><a class="posta" href="mailto:s44games.destek@gmail.com">s44games.destek@gmail.com</a></p><p class="alt">Şifre ya da kart bilgisi gönderme, bunları istemeyiz.</p></div></div>
 </div></section><script>(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ara=$('#ara'),durum=$('#ara-durum'),yok=$('#ara-yok'),konular=$$('.ds .konu'),sorular=$$('.ds details');
@@ -39,15 +39,31 @@ f.hidden=false;sayac();ne.addEventListener('input',sayac);
 addEventListener('hashchange',()=>git(location.hash));if(location.hash){git(location.hash);if(location.hash=='#yaz')$('#yaz').scrollIntoView()}
 $$('.ds a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.konu)konu.value=a.dataset.konu;git(a.getAttribute('href'))}));
 
-/* Mesajın gittiği tek yer. veri = {konu, mesaj, kimlik}
-   konu: oyundaki kod (hata, satin, sikayet, oneri, itiraz), mesaj: en çok 500 harf, kimlik: 8 rakam ya da boş */
-function gonder(veri){
- const ad=konu.querySelector('option[value="'+veri.konu+'"]').textContent;
- const govde=['Konu: '+ad,'Oyuncu numarası: '+(veri.kimlik||'yazılmadı'),'','Ne oldu:',veri.mesaj].join('\n').replace(/\r?\n/g,'\r\n');
- location.href='mailto:s44games.destek@gmail.com?subject='+encodeURIComponent('Max Hero destek: '+ad)+'&body='+encodeURIComponent(govde);
- $('#f-durum').textContent='Posta uygulaman açılınca Gönder’e bas. Açılmadıysa aşağıdaki adrese yaz.'}
+/* Mesaj S44 panelindeki Destek sayfasına düşer. ANAHTAR oyunun içindekiyle aynıdır, gizli değildir; yetkiyi sunucu kuralları verir. */
+const ANAHTAR='AIzaSyABc4v5alUMFU78FSTJKY09w9rJSxgibkA',PROJE='maxhero-e0869',YER='s44destek';
+const dugme=f.querySelector('button'),soyle=(y,k)=>{const p=$('#f-durum');p.textContent=y;p.className=k||''};
+async function iste(adres,govde,jeton){
+ const h={'Content-Type':'application/json'};if(jeton)h.Authorization='Bearer '+jeton;
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);
+ try{const r=await fetch(adres,{method:'POST',headers:h,body:JSON.stringify(govde),signal:c.signal});if(!r.ok)throw Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+let oturum=null;
+async function giris(){
+ if(oturum&&oturum.bitis>Date.now())return oturum;
+ const r=await iste('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+ANAHTAR,{returnSecureToken:true});
+ return oturum={uid:r.localId,jeton:r.idToken,bitis:Date.now()+50*6e4}}
+async function gonder(v){
+ const o=await giris(),y=x=>({stringValue:x});
+ const m=/iPhone|iPad|Android|Windows|Macintosh/.exec(navigator.userAgent);
+ await iste('https://firestore.googleapis.com/v1/projects/'+PROJE+'/databases/(default)/documents/destek',{fields:{uid:y(o.uid),ad:y('Siteden'),kimlik:{integerValue:String(+v.kimlik)},konu:y(v.konu),mesaj:y(v.mesaj),tarih:{timestampValue:new Date().toISOString()},durum:y('yeni'),cihaz:y(m?m[0].replace('Macintosh','Mac'):''),surum:y(''),dil:y((navigator.language||'').slice(0,2)),oda:y(''),kaynak:y('site')}},o.jeton)}
 
-f.addEventListener('submit',e=>{e.preventDefault();
- gonder({konu:konu.value,mesaj:ne.value.trim(),kimlik:$('#f-no').value.replace(/\D/g,'')})});
+f.addEventListener('submit',async e=>{e.preventDefault();
+ const mesaj=ne.value.trim(),son=+(sessionStorage.getItem(YER)||0);
+ if(mesaj.length<10){soyle('Biraz daha anlat, en az 10 harf yaz.','kotu');ne.focus();return}
+ if(Date.now()-son<6e4){soyle('Az önce bir mesaj gönderdin. Yenisi için bir dakika bekle.','kotu');return}
+ dugme.disabled=true;soyle('Gönderiliyor…');
+ try{await gonder({konu:konu.value,mesaj,kimlik:$('#f-no').value.replace(/\D/g,'')});
+  sessionStorage.setItem(YER,Date.now());f.reset();sayac();soyle('Mesajın bize ulaştı. Cevabımız oyundaki mektup kutuna gelecek.','iyi')}
+ catch(x){soyle('Mesaj gitmedi, yazdıkların duruyor. İnternetini kontrol edip yeniden dene ya da aşağıdaki adrese yaz.','kotu')}
+ dugme.disabled=false});
 })()</script></main>
 <footer><div class="g"><div class="s"><div><b>S44 Games</b><p class="alt">Bağımsız oyun stüdyosu. Telefon ve bilgisayar için oyun yapıyoruz.</p></div><div><b>Oyunlar</b><ul><li><a href="maxhero.html">Max Hero</a></li><li><a href="index.html#oyunlar">Bütün oyunlar</a></li></ul></div><div><b>Yardım</b><ul><li><a href="destek.html">Destek</a></li><li><a href="notlar.html">Güncelleme notları</a></li><li><a href="hesap-sil.html">Hesap silme</a></li><li><a href="mailto:s44games.destek@gmail.com">Basın ve iletişim</a></li></ul></div><div><b>Yasal</b><ul><li><a href="https://s44games.github.io/maxhero/privacy.html">Gizlilik</a></li><li><a href="https://s44games.github.io/maxhero/terms.html">Kullanım şartları</a></li></ul></div></div><p>© 2026 S44 Games</p></div></footer></body></html>

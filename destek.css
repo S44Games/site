@@ -26,3 +26,4 @@
 @media(max-width:999px){.ds{padding:44px 0 60px}.ds .duz{grid-template-columns:1fr;gap:36px;margin-top:20px}
 .ds .duz nav{display:flex;flex-wrap:wrap;gap:8px;position:static}.ds .duz nav a{margin:0;border:1px solid var(--c);background:var(--z2);min-height:44px;color:var(--y)}}
 @media(max-width:640px){.ds form{grid-template-columns:1fr}.ds .d{white-space:normal;text-align:center}.ds form button{justify-self:stretch}}
+.ds #f-durum{min-height:27px}.ds #f-durum.iyi{color:#7fe0a0;font-weight:600}.ds #f-durum.kotu{color:#ffb39a}.ds form button[disabled]{opacity:.6;cursor:default}.ds form small a{color:var(--y)}
