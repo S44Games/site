@@ -99,4 +99,4 @@ header .d{margin-left:auto}.gal video{width:100%;border-radius:16px}
 @media(max-width:359px){header .g{gap:8px}.logo{gap:8px;font-size:15px}.logo img{height:28px}header .d.k{padding:0 12px}}
 
 .oyn .tel{height:auto;display:block}
-footer .sos{display:flex;gap:10px;margin-top:20px}.sos a{width:46px;height:46px;border-radius:12px;background:var(--z2);border:1px solid var(--c);color:var(--y);display:grid;place-items:center}.sos a:hover{border-color:var(--t);color:var(--t)}.sos svg{width:21px;height:21px}
+footer .sos{display:flex;gap:8px;margin-top:18px}.sos a{width:40px;height:40px;border-radius:10px;background:var(--z2);border:1px solid var(--c);color:var(--y);display:grid;place-items:center}.sos a:hover{border-color:var(--t);color:var(--t)}.sos svg{width:18px;height:18px}
