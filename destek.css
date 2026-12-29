@@ -1,0 +1,28 @@
+/* destek sayfası (uretici/destek.py); renk ve ölçüler site.css'ten */
+.ds{padding:64px 0 88px}.ds .ic{width:min(1120px,var(--g));margin-inline:auto}
+.ds [hidden]{display:none!important}
+.ds h1{font-size:clamp(34px,5vw,54px)}.ds .bas{margin-bottom:28px}
+.ds p a,.ds li a{color:var(--y);text-decoration:underline;text-decoration-color:var(--t);text-underline-offset:4px}.ds p a:hover,.ds li a:hover{color:var(--t)}
+.ds label{font-weight:600}
+.ds input,.ds select,.ds textarea{width:100%;font:400 17px/1.5 Rubik,system-ui,sans-serif;color:var(--y);background:var(--z2);border:1px solid #667188;border-radius:10px;padding:12px 16px;min-height:52px}
+.ds select{appearance:none;padding-right:44px;background:var(--z2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23ff7b3a' stroke-width='2.4'%3E%3Cpath d='M1.5 1.5 7 7l5.5-5.5'/%3E%3C/svg%3E") no-repeat right 18px center}
+.ds select option{background:var(--z2);color:var(--y)}
+.ds textarea{display:block;min-height:168px;resize:vertical}
+.ds ::placeholder{color:var(--s);opacity:1}
+.ds .ara{display:grid;gap:10px;max-width:640px}.ds .ara p{color:var(--s);min-height:27px}
+.ds .duz{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;align-items:start;margin-top:40px}
+.ds .duz nav{display:grid;gap:4px;position:sticky;top:96px}
+.ds .duz nav a{padding:10px 14px;margin-left:-14px;border-radius:10px}.ds .duz nav a:hover{background:var(--z2)}
+.ds .duz nav a:last-child{color:var(--t);font-weight:600}
+.ds .konu+.konu{margin-top:52px}.ds .konu h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:14px}
+.ds summary{align-items:center}.ds summary:hover{color:var(--t)}.ds details>div{color:var(--s);padding-bottom:24px;display:grid;gap:12px;max-width:66ch}
+.ds details>div>*{padding-bottom:0}.ds ol{display:grid;gap:8px;padding-left:22px}.ds details b{color:var(--y);font-weight:600}
+.ds .yaz{margin-top:64px;justify-items:stretch;gap:20px}.ds .yaz h2{font-size:clamp(26px,3vw,36px)}.ds .yaz .alt{max-width:66ch}
+.ds form{display:grid;grid-template-columns:1fr 1fr;gap:20px}.ds form>div{display:grid;gap:8px;align-content:start}.ds form .tam{grid-column:1/-1}
+.ds .yaz input,.ds .yaz select,.ds .yaz textarea{background-color:var(--z)}
+.ds form small{color:var(--s);font-size:15px;font-weight:400}.ds .alt-satir{display:flex;justify-content:space-between;gap:20px}#f-sayac{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ds form button{border:0;cursor:pointer;font:700 17px Rubik,system-ui,sans-serif;justify-self:start}
+.ds .adr{border-top:1px solid var(--c);padding-top:20px;display:grid;gap:4px}
+@media(max-width:999px){.ds{padding:44px 0 60px}.ds .duz{grid-template-columns:1fr;gap:36px;margin-top:20px}
+.ds .duz nav{display:flex;flex-wrap:wrap;gap:8px;position:static}.ds .duz nav a{margin:0;border:1px solid var(--c);background:var(--z2);min-height:44px;color:var(--y)}}
+@media(max-width:640px){.ds form{grid-template-columns:1fr}.ds .d{white-space:normal;text-align:center}.ds form button{justify-self:stretch}}
