@@ -100,3 +100,5 @@ header .d{margin-left:auto}.gal video{width:100%;border-radius:16px}
 
 .oyn .tel{height:auto;display:block}
 footer .sos{display:flex;gap:8px;margin-top:18px}.sos a{width:40px;height:40px;border-radius:10px;background:var(--z2);border:1px solid var(--c);color:var(--y);display:grid;place-items:center}.sos a:hover{border-color:var(--t);color:var(--t)}.sos svg{width:18px;height:18px}
+/* Ravora duyurusu */
+.rav .yap{justify-self:start;padding:7px 14px;border-radius:99px;font-weight:700;font-size:15px;color:#06231f;background:#4fe3cf}.rav .not{color:#d3dbe3;max-width:330px}@media(min-width:1000px){.rav::after{background:linear-gradient(90deg,rgba(8,10,14,.9) 6%,rgba(8,10,14,.55) 34%,rgba(8,10,14,0) 60%)}.rav>img{object-position:50% 40%}}@media(max-width:999px){.rav{min-height:600px;background:#080a0e}.rav>img{height:62%;object-position:50% 30%}.rav::after{background:linear-gradient(0deg,#080a0e 38%,rgba(8,10,14,.0) 66%)}}
